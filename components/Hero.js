@@ -15,7 +15,8 @@ export default function Hero() {
       {/* Dark overlay */}
       <div className="absolute inset-0 bg-black/60"></div>
 
-      <div className="relative max-w-3xl text-left text-[#F2EFEA]">
+   <div className="relative max-w-3xl text-left text-[#F2EFEA] mt-20 sm:mt-0">
+
         <h1 className="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
           Tree Removal & Trimming Done
           <span className="block text-[#B11217]">Right the First Time</span>
