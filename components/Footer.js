@@ -3,34 +3,44 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#4b463d] text-[#0A2540] py-8 px-6 ">
-      <div className="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+    <footer className="bg-[#1A1A1A] text-[#F2EFEA] py-10 px-6">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+        
         {/* Logo */}
         <Link href="/" className="flex items-center">
           <Image
-            src="https://firebasestorage.googleapis.com/v0/b/tortas-bffc7.appspot.com/o/tranq%20white%20lgoo.png?alt=media&token=9b7211ee-079b-4778-90a1-57cc00d25d61"
-            alt="Tranquil Path Therapy Logo"
-            width={150}
-            height={50}
+            src="https://firebasestorage.googleapis.com/v0/b/tortas-bffc7.appspot.com/o/redaxeWITHOUTBG.png?alt=media&token=7bb75e39-645a-4ef5-b3c7-cfcbe9054843"
+            alt="Red Axe Tree Services Logo"
+            width={160}
+            height={55}
             priority
           />
         </Link>
 
         {/* Copyright */}
-        <p className="text-sm text-center text-white md:text-left">
-          &copy; {new Date().getFullYear()} Tranquil Path Therapy. All rights reserved.
+        <p className="text-sm text-center md:text-left text-[#CFCAC2]">
+          © {new Date().getFullYear()} Red Axe Tree Services. All rights reserved.
         </p>
 
-        {/* Links */}
-        <div className="space-x-6 text-sm flex flex-wrap justify-center md:justify-end">
-          <Link href="/practice-policies" className="text-white">
-            Practice Policies
+        {/* Links + Phone */}
+        <div className="flex flex-wrap items-center justify-center md:justify-end gap-6 text-sm font-medium">
+          <Link
+            href="/privacy-policy"
+            className="hover:text-[#1F4D2B] transition"
+          >
+            Privacy Policy
           </Link>
-          <Link href="/accessibility" className="text-white">
+          <Link
+            href="/accessibility"
+            className="hover:text-[#1F4D2B] transition"
+          >
             Accessibility
           </Link>
-          <a href="tel:+5551234567" className="text-white">
-            (555) 123-4567
+          <a
+            href="tel:+18188095041"
+            className="text-[#B11217] font-bold hover:text-[#8E0E12] transition"
+          >
+            (818) 809-5041
           </a>
         </div>
       </div>

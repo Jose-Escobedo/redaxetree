@@ -4,20 +4,23 @@ import AboutTeamSection from '@/components/AboutTeamSection';
 import BreadcrumbBanner from '@/components/BreadcrumbBanner';
 
 export const metadata = {
-  title: 'About Us | Tranquil Path Therapy',
+  title: 'About Us | Red Axe Tree Services',
   description:
-    'Learn more about Tranquil Path Therapy and our mission to support individuals and families through compassionate, effective therapy.',
+    'Learn more about Red Axe Tree Services, our commitment to safety, reliability, and professional tree cutting and trimming services.',
 };
 
 export default function AboutPage() {
-  return (<>
-  <BreadcrumbBanner
-  crumbs={[
-    { label: "Home", href: "/" },
-    { label: "About"},
-  ]}
-/>
-  <AboutSection />
-  <AboutTeamSection/>
-  </>);
+  return (
+    <>
+      <BreadcrumbBanner
+        crumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'About' },
+        ]}
+      />
+      <AboutSection />
+      <AboutTeamSection />
+    </>
+  );
 }
+

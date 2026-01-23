@@ -4,29 +4,44 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative py-40 px-6 text-center min-h-screen flex items-center justify-center"
+      className="relative min-h-screen flex items-center px-6"
       style={{
-        backgroundImage: `url('https://firebasestorage.googleapis.com/v0/b/tortas-bffc7.appspot.com/o/pexels-torsten-kellermann-349167-955656.jpg?alt=media&token=e0b953f9-a06a-4f21-9d15-80ed2c36c72d')`,
+        backgroundImage: `url('https://firebasestorage.googleapis.com/v0/b/tortas-bffc7.appspot.com/o/tree-service-hero.jpg')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
       }}
     >
-      <div className="absolute inset-0 bg-black/30"></div>
+      {/* Dark overlay */}
+      <div className="absolute inset-0 bg-black/60"></div>
 
-      <div className="relative max-w-3xl w-full bg-white/60 text-[#0A2540] p-10 rounded-xl shadow-lg backdrop-blur-md">
-        <h1 className="text-5xl font-bold mb-4">
-          <span className="text-[#a6794e]">Tranquil Path Therapy </span> 
+      <div className="relative max-w-3xl text-left text-[#F2EFEA]">
+        <h1 className="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+          Tree Removal & Trimming Done
+          <span className="block text-[#B11217]">Right the First Time</span>
         </h1>
-        <p className="text-lg mb-6">
-          Supporting individuals and families through life&apos;s transitions with warmth, clarity, and care.
+
+        <p className="text-lg md:text-xl mb-8 text-[#E5E1DA]">
+          Licensed and insured tree services for removals, trimming,
+          stump grinding, and emergency work across Los Angeles and
+          surrounding areas.
         </p>
-        <a
-          href="/contact"
-          className="bg-[#a6794e] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#d0bfae] transition"
-        >
-          Book a Consultation
-        </a>
+
+        <div className="flex flex-col sm:flex-row gap-4">
+          <a
+            href="tel:+18188095041"
+            className="inline-flex items-center justify-center bg-[#B11217] text-white px-8 py-4 rounded-md font-bold text-lg hover:bg-[#8E0E12] transition"
+          >
+            Call Now (818) 809-5041
+          </a>
+
+          <a
+            href="/contact"
+            className="inline-flex items-center justify-center border-2 border-[#F2EFEA] text-[#F2EFEA] px-8 py-4 rounded-md font-bold text-lg hover:bg-[#F2EFEA] hover:text-[#1A1A1A] transition"
+          >
+            Get a Free Estimate
+          </a>
+        </div>
       </div>
     </section>
   );

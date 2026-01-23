@@ -2,9 +2,9 @@ import BreadcrumbBanner from '@/components/BreadcrumbBanner';
 import GuidanceSection from '@/components/GuidanceSection';
 
 export const metadata = {
-  title: 'Blog | Tranquil Path Therapy',
+  title: 'Blog | Red Axe Tree Services',
   description:
-    'Explore helpful articles and resources on individual and family therapy, mental health guidance, and answers to your therapy questions.',
+    'Professional tree cutting, trimming, and removal services in Los Angeles and surrounding areas.',
 };
 
 export default function GuidancePage() {

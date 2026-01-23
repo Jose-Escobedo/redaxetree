@@ -17,12 +17,12 @@ export default function CallToBook() {
             We offer a free 15-minute consultation to help you get started.
           </p>
           <a
-            href="tel:5551234567"
+            href="tel:8188095041"
             className="inline-block mt-4 bg-white text-[var(--accent-dark)] font-semibold px-6 py-2 rounded-full shadow hover:bg-[var(--accent-light)] transition"
           >
             <span className="flex items-center justify-center gap-2">
               <Phone size={18} />
-              (555) 123-4567
+              (818) 809-5041
             </span>
           </a>
         </div>
@@ -31,7 +31,7 @@ export default function CallToBook() {
       {/* Secondary CTA */}
       <div className="text-center mt-10">
         <a
-          href="tel:5551234567"
+          href="tel:8188095041"
           className="inline-block bg-[var(--accent-dark)] text-white font-medium rounded-full px-6 py-3 shadow-md hover:bg-[var(--accent-light)] hover:text-[var(--accent-dark)] transition"
         >
           Get your free consultation now
