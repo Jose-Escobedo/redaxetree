@@ -1,5 +1,6 @@
-import RatesInsuranceContent from '@/components/RatesInsuranceContent';
+
 import BreadcrumbBanner from '@/components/BreadcrumbBanner'; 
+import ServiceAreasContent from '@/components/ServiceAreasContent';
 
 export default function RatesInsurancePage() {
   const crumbs = [
@@ -10,7 +11,9 @@ export default function RatesInsurancePage() {
   return (
     <>
       <BreadcrumbBanner crumbs={crumbs} />
-      <RatesInsuranceContent />
+      <ServiceAreasContent />
     </>
   );
 }
+
+

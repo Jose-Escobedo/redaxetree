@@ -1,16 +1,16 @@
-import PracticePoliciesContent from '@/components/PracticePoliciesContent';
+import PrivacyPolicyContent from '@/components/PrivacyPolicyContent';
 import BreadcrumbBanner from '@/components/BreadcrumbBanner'; 
 
-export default function PracticePoliciesPage() {
+export default function PrivacyPolicyPage() {
   const crumbs = [
     { label: 'Home', href: '/' },
-    { label: 'Practice Policies' },
+    { label: 'Privacy Policy' },
   ];
 
   return (
     <>
       <BreadcrumbBanner crumbs={crumbs} />
-      <PracticePoliciesContent />
+      <PrivacyPolicyContent />
     </>
   );
 }

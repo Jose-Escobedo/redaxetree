@@ -3,59 +3,63 @@
 import { useState } from 'react';
 
 const servicesDetails = {
-  'Individual Counseling': {
-    title: 'Individual Counseling',
+  'Tree Services': {
+    title: 'Tree Services',
     tabs: {
-      'Individual Counseling': {
-        description: `The focus of individual therapy varies based on each person’s unique journey, but generally aims to enhance emotional health, address unhelpful behaviors or thought patterns, build coping skills, strengthen interpersonal connections, and foster personal growth.`,
+      'Tree Removal': {
+        description: `Tree removal is necessary when a tree becomes hazardous, diseased, dead, or interferes with structures or power lines.\n\nOur team evaluates each situation carefully and removes trees safely using professional equipment and proven techniques.`,
         keyFeatures: [
-          'Privacy and Trust: Sessions are confidential, ensuring a safe space where clients can share openly, except in rare legal situations.',
-          'Personalized Care: Therapy is tailored to each individual’s specific needs, experiences, and goals.',
-          'Insight and Exploration: We work together to uncover patterns in thoughts, feelings, and behaviors that influence well-being.',
-          'Evidence-Based Methods: Therapists utilize research-backed techniques such as cognitive-behavioral therapy, psychodynamic approaches, mindfulness, and others suited to the client’s preferences and challenges.',
+          'Safe and controlled removal methods',
+          'Ideal for dead, dying, or hazardous trees',
+          'Protects nearby structures and landscaping',
+          'Cleanup and debris removal included',
         ],
       },
-      'Couples, Spouses, and Partners': {
-        description: `Couples counseling supports romantic partners, spouses, or significant others to improve communication, resolve conflicts, and strengthen their relationships.\n\nTherapists help couples explore patterns, rebuild trust, and develop healthy ways to navigate challenges together.`,
+
+      'Tree Trimming & Pruning': {
+        description: `Tree trimming and pruning improve the health, appearance, and safety of your trees.\n\nRegular maintenance helps prevent storm damage, removes dead branches, and promotes healthy growth.`,
         keyFeatures: [
-          'Focus on Relationship Dynamics',
-          'Communication Improvement',
-          'Conflict Resolution Techniques',
-          'Building Emotional Intimacy and Trust',
+          'Improves tree health and structure',
+          'Reduces risk from falling limbs',
+          'Enhances curb appeal',
+          'Seasonal and routine maintenance options',
         ],
       },
-      'Children Ages 6-12': {
-        description: `Therapy for children in this age group focuses on emotional development, coping skills, behavioral issues, and family dynamics.\n\nApproaches are often playful and age-appropriate, including art therapy and play therapy techniques.`,
+
+      'Stump Grinding': {
+        description: `After a tree is removed, stumps can be unsightly and hazardous.\n\nStump grinding removes the visible portion of the stump, allowing the area to be safely used or replanted.`,
         keyFeatures: [
-          'Age-Appropriate Therapeutic Techniques',
-          'Parental Involvement',
-          'Support for School and Social Challenges',
-          'Safe Space for Expression',
+          'Eliminates tripping hazards',
+          'Prevents pest infestations',
+          'Minimal impact on surrounding landscape',
+          'Fast and efficient service',
         ],
       },
-      'Adolescents 13-18': {
-        description: `Therapy for teens addresses issues such as identity, peer relationships, academic stress, and emotional regulation.\n\nTherapists provide a supportive environment tailored to adolescent development and challenges.`,
+
+      'Emergency Tree Service': {
+        description: `Storms and unexpected events can cause trees to fall or become unstable.\n\nWe provide prompt emergency tree services to help secure your property and remove dangerous trees or limbs.`,
         keyFeatures: [
-          'Focus on Identity and Independence',
-          'Managing Stress and Anxiety',
-          'Support for Academic and Social Pressures',
-          'Collaborative Goal Setting',
+          'Rapid response for storm damage',
+          'Removal of fallen or leaning trees',
+          'Property safety prioritized',
+          'Available for urgent situations',
         ],
       },
-      'Groups': {
-        description: `Group therapy offers a supportive space where individuals with similar experiences can share, learn, and grow together.\n\nGroups may focus on specific issues such as grief, addiction recovery, or relationship skills.`,
+
+      'Lot & Land Clearing': {
+        description: `Lot and land clearing prepares your property for construction, landscaping, or general cleanup.\n\nWe remove trees, brush, and debris efficiently while respecting surrounding areas.`,
         keyFeatures: [
-          'Peer Support and Shared Experiences',
-          'Building Social Skills',
-          'Structured and Facilitated by Therapists',
-          'Confidential and Respectful Environment',
+          'Clears land for residential or commercial use',
+          'Removes brush, small trees, and debris',
+          'Efficient and organized process',
+          'Customized to property needs',
         ],
       },
     },
   },
 };
 
-const mainService = servicesDetails['Individual Counseling'];
+const mainService = servicesDetails['Tree Services'];
 const tabNames = Object.keys(mainService.tabs);
 
 export default function ServicesDetailTabs() {
@@ -64,7 +68,7 @@ export default function ServicesDetailTabs() {
 
   return (
     <section className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-      <h2 className="text-3xl font-bold text-[var(--accent-dark)] mb-10 text-center">
+      <h2 className="text-3xl font-bold text-[#1f3d2b] mb-10 text-center">
         {selectedTab}
       </h2>
 
@@ -78,8 +82,8 @@ export default function ServicesDetailTabs() {
                 onClick={() => setSelectedTab(name)}
                 className={`cursor-pointer px-6 py-4 transition font-medium ${
                   selectedTab === name
-                    ? 'bg-[var(--accent-dark)] text-white'
-                    : 'hover:bg-[var(--accent-light)] text-[var(--accent-dark)]'
+                    ? 'bg-[#1f3d2b] text-white'
+                    : 'hover:bg-[var(--accent-light)] text-[#1f3d2b]'
                 }`}
               >
                 {name}
@@ -88,16 +92,26 @@ export default function ServicesDetailTabs() {
           </ul>
         </nav>
 
-        {/* Content */}
-        <article className="md:w-2/3 bg-white/80 backdrop-blur rounded-xl shadow-xl p-8 transition-all duration-500 ease-in-out">
-          <p className="mb-6 whitespace-pre-line text-gray-800">{tab.description}</p>
-          <h4 className="font-semibold text-lg text-[var(--accent-dark)] mb-2">Key features include:</h4>
-          <ul className="list-disc list-inside space-y-2 text-gray-700">
-            {tab.keyFeatures.map((feature, i) => (
-              <li key={i}>{feature}</li>
-            ))}
-          </ul>
-        </article>
+ <article className="md:w-2/3 bg-white/80 backdrop-blur rounded-xl shadow-xl p-8 transition-all duration-500 ease-in-out">
+  {tab && (
+    <>
+      <p className="mb-6 whitespace-pre-line text-gray-800">
+        {tab.description}
+      </p>
+
+      <h4 className="font-semibold text-lg text-[#1f3d2b] mb-2">
+        Key features include:
+      </h4>
+
+      <ul className="list-disc list-inside space-y-2 text-gray-700">
+        {tab.keyFeatures.map((feature, i) => (
+          <li key={i}>{feature}</li>
+        ))}
+      </ul>
+    </>
+  )}
+</article>
+
       </div>
     </section>
   );

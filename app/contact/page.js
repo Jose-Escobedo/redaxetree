@@ -1,6 +1,7 @@
 import ContactSection from '@/components/ContactSection';
 import BreadcrumbBanner from '@/components/BreadcrumbBanner';
-import AppointmentForm from '@/components/AppointmentForm';
+
+import CallToBook from '@/components/CallToBook';
 
 export default function ContactPage() {
   const crumbs = [
@@ -15,7 +16,7 @@ export default function ContactPage() {
         <ContactSection />
         
       </main>
-      <AppointmentForm contact={true}/>
+      <CallToBook />
     </>
   );
 }

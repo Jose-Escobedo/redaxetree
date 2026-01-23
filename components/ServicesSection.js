@@ -3,27 +3,21 @@
 import { useEffect, useRef, useState } from 'react';
 
 const allServices = [
-  "ADHD",
-  "Anxiety",
-  "Anxiety and Panic",
-  "Children of Divorce",
-  "Community Outreach",
-  "Couples Counseling",
-  "EMDR",
-  "Family Counseling",
-  "Grief",
-  "Group Therapy",
-  "Individual Therapy",
-  "LGBTQIA+",
-  "Play Therapy",
-  "Sadness & Depression",
-  "Maternal Mental Health",
-  "Preparing Relationships",
-  "Spiritual Direction",
-  "Telehealth",
-  "Therapy for Teens",
-  "Trauma Treatment",
-  "Walk and Talk Therapy",
+  'Tree Removal',
+  'Tree Trimming & Pruning',
+  'Stump Grinding',
+  'Hazardous Tree Removal',
+  'Emergency Tree Service',
+  'Palm Tree Trimming',
+  'Dead Tree Removal',
+  'Lot Clearing',
+  'Brush & Debris Cleanup',
+  'Storm Damage Cleanup',
+  'Tree Height Reduction',
+  'Crown Thinning',
+  'Residential Tree Services',
+  'Commercial Tree Services',
+  'HOA & Property Management Work',
 ];
 
 // Fade-in on scroll wrapper
@@ -41,8 +35,8 @@ function FadeInOnScroll({ children }) {
       },
       { threshold: 0.1 }
     );
-    if (ref.current) observer.observe(ref.current);
 
+    if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
 
@@ -52,7 +46,6 @@ function FadeInOnScroll({ children }) {
       className={`transition-all duration-700 ease-out ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       }`}
-      style={{ willChange: 'opacity, transform' }}
     >
       {children}
     </div>
@@ -61,18 +54,22 @@ function FadeInOnScroll({ children }) {
 
 export default function ServicesSection() {
   return (
-    <section className="px-6 py-20 md:py-28 bg-[#f3f1ec]">
+    <section className="px-6 py-20 md:py-28 bg-[#F2EFEA]">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-14">
-          <h2 className="text-3xl font-bold text-[var(--accent-dark)] mb-2">Tranquil Path Therapy</h2>
-          <h3 className="text-xl font-semibold text-[#4b463d]">Our Services</h3>
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[#1A1A1A] mb-2">
+            Our Tree Services
+          </h2>
+          <p className="text-lg text-[#4A4A4A]">
+            Professional solutions for residential and commercial properties
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {allServices.map((service, index) => (
             <FadeInOnScroll key={index}>
-              <div className="h-full bg-white/80 backdrop-blur-md border border-gray-200 rounded-xl p-6 shadow-md text-center hover:shadow-lg transition">
-                <p className="text-[var(--accent-dark)] font-medium">{service}</p>
+              <div className="h-full bg-white border border-[#DDD] rounded-lg p-6 shadow-sm text-center hover:shadow-md transition">
+                <p className="text-[#1A1A1A] font-semibold">{service}</p>
               </div>
             </FadeInOnScroll>
           ))}

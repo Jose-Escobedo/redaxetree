@@ -4,9 +4,9 @@ import ServicesDetailTabs from '@/components/ServicesTabs';
 import CallToBook from '@/components/CallToBook';
 
 export const metadata = {
-  title: 'Services | Tranquil Path Therapy',
+  title: 'Tree Services | Red Axe Tree Services',
   description:
-    'Explore the full range of therapeutic services offered by Tranquil Path Therapy to support your mental health and well-being.',
+    'Explore the professional tree services offered by Red Axe Tree Services, including tree removal, trimming, pruning, and emergency tree work throughout Los Angeles and surrounding areas.',
 };
 
 export default function ServicesPage() {
@@ -15,12 +15,15 @@ export default function ServicesPage() {
       <BreadcrumbBanner
         crumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Therapy Services' },
+          { label: 'Tree Services' },
         ]}
       />
+
       <ServicesSection />
-      <ServicesDetailTabs/>
-      <CallToBook/>
+
+      <ServicesDetailTabs />
+
+      <CallToBook />
     </>
   );
 }
