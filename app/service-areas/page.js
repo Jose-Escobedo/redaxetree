@@ -2,10 +2,10 @@
 import BreadcrumbBanner from '@/components/BreadcrumbBanner'; 
 import ServiceAreasContent from '@/components/ServiceAreasContent';
 
-export default function RatesInsurancePage() {
+export default function ServiceAreasPage() {
   const crumbs = [
     { label: 'Home', href: '/' },
-    { label: 'Rates & Insurance' },
+    { label: 'Service Areas' },
   ];
 
   return (
