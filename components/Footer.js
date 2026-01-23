@@ -44,6 +44,19 @@ export default function Footer() {
           </a>
         </div>
       </div>
+
+      {/* Developer Credit */}
+      <div className="mt-8 text-center text-xs text-[#9C978F]">
+        Website developed by{' '}
+        <a
+          href="https://pulsecraftweb.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-[#1F4D2B] underline underline-offset-2 transition"
+        >
+          PulseCraftWeb
+        </a>
+      </div>
     </footer>
   );
 }
