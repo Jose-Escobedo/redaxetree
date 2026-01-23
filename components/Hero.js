@@ -6,7 +6,7 @@ export default function Hero() {
       id="hero"
       className="relative min-h-screen flex items-center px-6"
       style={{
-        backgroundImage: `url('https://firebasestorage.googleapis.com/v0/b/tortas-bffc7.appspot.com/o/tree-service-hero.jpg')`,
+        backgroundImage: `url('https://firebasestorage.googleapis.com/v0/b/tortas-bffc7.appspot.com/o/redaxehero.jpg?alt=media&token=f9995300-fca6-47dc-b13a-895660461b12')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat',
@@ -22,7 +22,7 @@ export default function Hero() {
         </h1>
 
         <p className="text-lg md:text-xl mb-8 text-[#E5E1DA]">
-          Licensed and insured tree services for removals, trimming,
+          Tree services for removals, trimming,
           stump grinding, and emergency work across Los Angeles and
           surrounding areas.
         </p>

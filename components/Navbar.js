@@ -29,8 +29,8 @@ export default function Navbar() {
           <Image
             src="https://firebasestorage.googleapis.com/v0/b/tortas-bffc7.appspot.com/o/redaxeWITHOUTBG.png?alt=media&token=7bb75e39-645a-4ef5-b3c7-cfcbe9054843"
             alt="Red Axe Tree Services Logo"
-            width={200}
-            height={60}
+            width={150}
+            height={150}
             priority
           />
         </ScrollLink>
@@ -39,8 +39,8 @@ export default function Navbar() {
           <Image
             src="https://firebasestorage.googleapis.com/v0/b/tortas-bffc7.appspot.com/o/redaxeWITHOUTBG.png?alt=media&token=7bb75e39-645a-4ef5-b3c7-cfcbe9054843"
             alt="Red Axe Tree Services Logo"
-            width={200}
-            height={60}
+            width={150}
+            height={150}
             priority
           />
         </Link>
