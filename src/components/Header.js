@@ -74,7 +74,6 @@ export default function Header({ lang, t, logo, hasReviews }) {
   const base = home === '/' ? '' : home;
   const sectionLinks = [
     { href: `${base}/#work`, label: t.nav.work },
-    { href: `${base}/#about`, label: t.nav.about },
     hasReviews && { href: `${base}/#reviews`, label: t.nav.reviews },
     { href: `${base}/#faq`, label: t.nav.faq },
   ].filter(Boolean);
@@ -93,23 +92,10 @@ export default function Header({ lang, t, logo, hasReviews }) {
 
   return (
     <>
-      <div className="topbar on-dark">
-        <div className="container topbar__inner">
-          <div className="topbar__left">
-            {hablamos}
-            {license && <span className="topbar__license">{license}</span>}
-          </div>
-          <a className="topbar__phone" href={site.phoneHref}>
-            <Icon name="phone" />
-            {site.phoneDisplay}
-          </a>
-        </div>
-      </div>
-
-      <header className="header">
+      <header className="header on-dark">
         <div className="container header__inner">
           <Link href={home} className="header__logo" aria-label={`${site.name}, ${t.footer.home}`}>
-            <img src={logo.src} srcSet={logo.srcSet} sizes="64px" width={logo.w} height={logo.h} alt="" />
+            <img src={logo.src} srcSet={logo.srcSet} sizes="72px" width={logo.w} height={logo.h} alt="" />
             <span className="header__name" aria-hidden="true">
               Red Axe<small>Tree Services</small>
             </span>
@@ -149,6 +135,11 @@ export default function Header({ lang, t, logo, hasReviews }) {
             </Link>
           </nav>
 
+          <a className="header__phone" href={site.phoneHref}>
+            <Icon name="phone" />
+            {site.phoneDisplay}
+          </a>
+
           <a className="lang-toggle" href={otherHref} hrefLang={otherLang} lang={otherLang} onClick={rememberLang}>
             <span aria-hidden="true">{t.switchToShort}</span>
             <span className="sr-only">{t.switchLabel}</span>
@@ -157,6 +148,10 @@ export default function Header({ lang, t, logo, hasReviews }) {
           <EstimateLink lang={lang} className="btn btn--primary btn--sm header__cta">
             {t.nav.estimate}
           </EstimateLink>
+
+          <a className="call-btn" href={site.phoneHref} aria-label={`${t.nav.call} ${site.phoneDisplay}`}>
+            <Icon name="phone" />
+          </a>
 
           <button type="button" className="menu-btn" aria-haspopup="dialog" onClick={() => menuRef.current?.showModal()}>
             <Icon name="menu" />

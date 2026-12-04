@@ -10,6 +10,23 @@ export default function Footer({ lang, logo }) {
   const other = lang === 'en' ? 'es' : 'en';
   return (
     <footer className="footer on-dark">
+      <div className="container">
+        <div className="footer-cta">
+          <div>
+            <p className="footer-cta__title">{t.footer.ctaTitle}</p>
+            <p>{t.footer.ctaText}</p>
+          </div>
+          <div className="footer-cta__actions">
+            <a className="btn btn--light" href={site.phoneHref}>
+              <Icon name="phone" />
+              {site.phoneDisplay}
+            </a>
+            <Link className="btn btn--outline-light" href={localePath(lang, '/contact')}>
+              {t.nav.estimate}
+            </Link>
+          </div>
+        </div>
+      </div>
       <div className="container footer__grid">
         <div>
           <Link href={localePath(lang, '/')} className="footer__logo" aria-label={`${site.name}, ${t.footer.home}`}>

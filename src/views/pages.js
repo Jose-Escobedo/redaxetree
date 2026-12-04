@@ -4,9 +4,10 @@ import { getService, services } from '@/data/services';
 import { getDict, fmt, localePath } from '@/i18n/dictionaries';
 import { buildMetadata } from '@/lib/seo';
 import { Placeholder, SectionHead, pl } from '@/components/Bits';
+import EstimateLink from '@/components/EstimateLink';
 import Icon from '@/components/Icon';
 import ProjectGallery from '@/components/ProjectGallery';
-import { Estimate, Faq, Hero, PageHero, Process, Reviews, ServiceArea, ServicesIndex, Team } from '@/components/Sections';
+import { Estimate, Faq, Hero, PageHero, Process, Reviews, ServiceArea, ServicesIndex, Team, TrustStrip } from '@/components/Sections';
 import { PrivacyContent } from './privacy';
 import { AccessibilityContent } from './accessibility';
 
@@ -23,11 +24,12 @@ export function HomePage({ lang }) {
   return (
     <>
       <Hero lang={lang} />
+      <TrustStrip lang={lang} />
       <ServicesIndex lang={lang} />
       <section className="section section--white" id="work" aria-labelledby="work-title">
         <div className="container">
           <SectionHead eyebrow={t.home.workEyebrow} title={t.home.workTitle} intro={t.home.workIntro} id="work-title" />
-          <ProjectGallery lang={lang} initial={12} />
+          <ProjectGallery lang={lang} />
         </div>
       </section>
       <Process lang={lang} />
@@ -67,38 +69,50 @@ export function ServicePage({ lang, slug }) {
         title={c.title}
         lede={c.card}
         photo={s.hero}
+        icon={s.icon}
         crumbs={[crumbHome(lang, t), { href: `${lang === 'es' ? '/es' : ''}/#services`, label: t.nav.services }, { label: c.name }]}
       />
       <section className="section" aria-labelledby="scope-title">
-        <div className="container split split--top">
+        <div className="container scope">
           <div data-reveal>
             <p className="eyebrow">{t.service.whatWeDo}</p>
             <h2 className="h2" id="scope-title">{c.name}</h2>
             <p className="lede">{c.intro}</p>
+            <p className="chips__label">{t.service.otherServices}</p>
+            <div className="chips">
+              {others.map((o) => (
+                <Link key={o.slug} className="chip" href={localePath(lang, `/${o.slug}`)}>
+                  <Icon name={o.icon} />
+                  {o[lang].name}
+                </Link>
+              ))}
+            </div>
           </div>
-          <div data-reveal>
+          <div className="scope__card" data-reveal>
             <ul className="checklist" role="list">
               {c.points.map((p) => (
                 <li key={p}><Icon name="check" />{p}</li>
               ))}
             </ul>
-            <p className="chips__label">{t.service.otherServices}</p>
-            <div className="chips">
-              {others.map((o) => (
-                <Link key={o.slug} className="chip" href={localePath(lang, `/${o.slug}`)}>{o[lang].name}</Link>
-              ))}
-            </div>
+            <EstimateLink lang={lang} className="btn btn--primary btn--block">
+              {t.home.estimateTitle}
+              <Icon name="arrow" />
+            </EstimateLink>
           </div>
         </div>
       </section>
-      <section className="section section--white" aria-labelledby="gallery-title">
-        <div className="container">
-          <SectionHead eyebrow={c.name} title={t.service.galleryTitle} id="gallery-title" />
-          {s.hero ? (
-            <ProjectGallery lang={lang} only={slug} initial={9} />
-          ) : (
-            <>
-              <p className="lede lede--flush">{t.service.noPhotos}</p>
+      {/* No photos yet = no gallery section (a placeholder shows only while placeholders are on) */}
+      {s.hero ? (
+        <section className="section section--white" aria-labelledby="gallery-title">
+          <div className="container">
+            <SectionHead eyebrow={c.name} title={t.service.galleryTitle} id="gallery-title" />
+            <ProjectGallery lang={lang} only={slug} />
+          </div>
+        </section>
+      ) : (
+        site.showPlaceholders && (
+          <section className="section section--white">
+            <div className="container">
               <Placeholder lang={lang}>
                 {pl(
                   lang,
@@ -106,10 +120,10 @@ export function ServicePage({ lang, slug }) {
                   `Fotos de trabajos de ${s.es.name.toLowerCase()}: agréguelas a assets/originals y a photos.json con la categoría "${slug}", y luego llene hero y card en services.js.`
                 )}
               </Placeholder>
-            </>
-          )}
-        </div>
-      </section>
+            </div>
+          </section>
+        )
+      )}
       <Process lang={lang} />
       <Estimate lang={lang} defaultType={slug} page={localePath(lang, `/${slug}`)} />
     </>

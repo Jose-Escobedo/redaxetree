@@ -68,6 +68,11 @@ const en = {
     reviewsEyebrow: 'Reviews',
     reviewsTitle: 'What our customers say',
     reviewsMore: 'Read more reviews',
+    reviewProof: '{n} five-star reviews from local customers',
+    stampTop: 'Free',
+    stampBottom: 'Estimates',
+    cleanup: 'Cleanup included',
+    servicesHelp: 'Not sure what your tree needs? Send us a photo and we’ll tell you.',
     areaEyebrow: 'Service area',
     areaTitle: 'Serving Los Angeles and surrounding areas',
     areaText: 'We’re based in Los Angeles and work on homes and businesses across the city and the San Fernando Valley, including:',
@@ -100,6 +105,8 @@ const en = {
     areaA: 'We’re based in Los Angeles and serve the surrounding areas, including {cities}.',
     licenseQ: 'Are you licensed and insured?',
     licenseA: 'Yes. Our California contractor license number is {license}.',
+    stillQ: 'Still have a question?',
+    stillText: 'Call us. We’re happy to help.',
   },
 
   service: {
@@ -108,6 +115,7 @@ const en = {
     galleryTitle: 'Job photos',
     noPhotos: 'Photos of these jobs are coming soon.',
     otherServices: 'Other services',
+    learnMore: 'Learn more',
   },
 
   contact: {
@@ -170,6 +178,8 @@ const en = {
     accessibility: 'Accessibility',
     rights: 'All rights reserved.',
     credit: 'Website by',
+    ctaTitle: 'Tree trouble? Let’s take a look.',
+    ctaText: 'Free estimates across Los Angeles and surrounding areas.',
   },
 
   stars: '{n} out of 5 stars',
@@ -182,6 +192,9 @@ const en = {
     next: 'Next photo',
     counter: 'Photo {i} of {n}',
     dialogLabel: 'Job photo viewer',
+    scrollPrev: 'Scroll photos back',
+    scrollNext: 'Scroll photos forward',
+    open: 'View larger photo',
   },
 
   privacy: {
@@ -273,6 +286,11 @@ const es = {
     reviewsEyebrow: 'Reseñas',
     reviewsTitle: 'Lo que dicen nuestros clientes',
     reviewsMore: 'Ver más reseñas',
+    reviewProof: '{n} reseñas de cinco estrellas de clientes locales',
+    stampTop: 'Presupuesto',
+    stampBottom: 'Gratis',
+    cleanup: 'Limpieza incluida',
+    servicesHelp: '¿No sabe qué necesita su árbol? Mándenos una foto y le decimos.',
     areaEyebrow: 'Área de servicio',
     areaTitle: 'Servimos a Los Ángeles y sus alrededores',
     areaText: 'Tenemos base en Los Ángeles y trabajamos en casas y negocios de toda la ciudad y el Valle de San Fernando, incluyendo:',
@@ -305,6 +323,8 @@ const es = {
     areaA: 'Tenemos base en Los Ángeles y servimos a sus alrededores, incluyendo {cities}.',
     licenseQ: '¿Tienen licencia y seguro?',
     licenseA: 'Sí. Nuestro número de licencia de contratista de California es {license}.',
+    stillQ: '¿Todavía tiene preguntas?',
+    stillText: 'Llámenos. Con gusto le ayudamos.',
   },
 
   service: {
@@ -313,6 +333,7 @@ const es = {
     galleryTitle: 'Fotos de trabajos',
     noPhotos: 'Pronto agregaremos fotos de estos trabajos.',
     otherServices: 'Otros servicios',
+    learnMore: 'Ver más',
   },
 
   contact: {
@@ -375,6 +396,8 @@ const es = {
     accessibility: 'Accesibilidad',
     rights: 'Todos los derechos reservados.',
     credit: 'Sitio web por',
+    ctaTitle: '¿Problemas con un árbol? Vamos a verlo.',
+    ctaText: 'Presupuestos gratis en Los Ángeles y sus alrededores.',
   },
 
   stars: '{n} de 5 estrellas',
@@ -387,6 +410,9 @@ const es = {
     next: 'Foto siguiente',
     counter: 'Foto {i} de {n}',
     dialogLabel: 'Visor de fotos de trabajos',
+    scrollPrev: 'Ver fotos anteriores',
+    scrollNext: 'Ver más fotos',
+    open: 'Ver la foto más grande',
   },
 
   privacy: {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { fmt } from '@/i18n/dictionaries';
 import Icon from './Icon';
 
@@ -29,73 +29,71 @@ function Pic({ item, sizes, lazy = true }) {
 }
 
 /**
- * items: [{ id, category, categoryLabel, alt, w, h, color, src, sources }]
- * categories: [{ value, label }] (omit to hide filters)
+ * A horizontal, swipeable strip of job photos (works with 1 photo or 50), plus a lightbox.
+ * items: [{ id, categoryLabel, alt, w, h, color, hash, widths }]
+ * showTags: label each photo with its service (off on service pages, where they're all the same)
  */
-export default function Gallery({ items, categories, t, initial = 12 }) {
-  const [filter, setFilter] = useState('all');
-  const [expanded, setExpanded] = useState(false);
+export default function Gallery({ items, t, showTags = true }) {
   const [index, setIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
+  const [edges, setEdges] = useState({ start: true, end: true });
   const dialogRef = useRef(null);
-  const listRef = useRef(null);
+  const stripRef = useRef(null);
+  const current = items[index];
 
-  const filtered = useMemo(() => (filter === 'all' ? items : items.filter((i) => i.category === filter)), [items, filter]);
-  const visible = expanded ? filtered : filtered.slice(0, initial);
-  const current = filtered[index];
+  // Show the arrow buttons only when there is something to scroll to.
+  useEffect(() => {
+    const el = stripRef.current;
+    if (!el) return;
+    const update = () =>
+      setEdges({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      el.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  const scrollBy = (dir) => {
+    const el = stripRef.current;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' });
+  };
 
   const open = (i) => {
     setIndex(i);
     setIsOpen(true);
     dialogRef.current?.showModal();
   };
-  const step = (d) => setIndex((i) => (i + d + filtered.length) % filtered.length);
-
-  const showMore = () => {
-    const firstNew = visible.length;
-    setExpanded(true);
-    requestAnimationFrame(() => listRef.current?.querySelectorAll('button')[firstNew]?.focus());
-  };
+  const step = (d) => setIndex((i) => (i + d + items.length) % items.length);
+  const scrollable = !(edges.start && edges.end);
 
   return (
-    <>
-      {categories && (
-        <div className="filters" role="group" aria-label={t.filterLabel}>
-          {[{ value: 'all', label: t.all }, ...categories].map((c) => (
-            <button
-              key={c.value}
-              type="button"
-              className="filter"
-              aria-pressed={filter === c.value}
-              onClick={() => {
-                setFilter(c.value);
-                setExpanded(false);
-              }}
-            >
-              {c.label}
-            </button>
-          ))}
+    <div className="strip-wrap">
+      {scrollable && (
+        <div className="strip-nav">
+          <button type="button" className="round-btn" onClick={() => scrollBy(-1)} disabled={edges.start} aria-label={t.scrollPrev}>
+            <Icon name="left" />
+          </button>
+          <button type="button" className="round-btn" onClick={() => scrollBy(1)} disabled={edges.end} aria-label={t.scrollNext}>
+            <Icon name="right" />
+          </button>
         </div>
       )}
 
-      <ul className="gallery" role="list" ref={listRef}>
-        {visible.map((item, i) => (
-          <li key={item.id} className="gallery__item">
-            <button type="button" className="gallery__btn" onClick={() => open(i)} aria-haspopup="dialog">
-              <Pic item={item} sizes="(max-width: 600px) 50vw, (max-width: 1000px) 50vw, 400px" />
-              {categories && filter === 'all' && <span className="gallery__tag">{item.categoryLabel}</span>}
+      <ul className="strip" role="list" ref={stripRef}>
+        {items.map((item, i) => (
+          <li key={item.id} className="strip__item" style={{ aspectRatio: `${item.w} / ${item.h}` }}>
+            <button type="button" className="strip__btn" onClick={() => open(i)} aria-haspopup="dialog">
+              <Pic item={item} sizes="(max-width: 600px) 80vw, 440px" />
+              {showTags && item.categoryLabel && <span className="strip__tag">{item.categoryLabel}</span>}
+              <span className="sr-only">{t.open}</span>
             </button>
           </li>
         ))}
       </ul>
-
-      {!expanded && filtered.length > initial && (
-        <div className="gallery__more">
-          <button type="button" className="btn btn--outline" onClick={showMore}>
-            {t.showMore} ({filtered.length - initial})
-          </button>
-        </div>
-      )}
 
       <dialog
         ref={dialogRef}
@@ -112,7 +110,7 @@ export default function Gallery({ items, categories, t, initial = 12 }) {
       >
         <div className="lightbox__bar">
           <p className="lightbox__count" aria-live="polite">
-            {current && fmt(t.counter, { i: index + 1, n: filtered.length })}
+            {current && fmt(t.counter, { i: index + 1, n: items.length })}
           </p>
           <button type="button" className="icon-btn" onClick={() => dialogRef.current?.close()} autoFocus>
             <Icon name="close" />
@@ -123,7 +121,7 @@ export default function Gallery({ items, categories, t, initial = 12 }) {
         <div className="lightbox__stage">{isOpen && current && <Pic key={current.id} item={current} sizes="100vw" lazy={false} />}</div>
         <div>
           {current && <p className="lightbox__caption">{current.alt}</p>}
-          {filtered.length > 1 && (
+          {items.length > 1 && (
             <div className="lightbox__nav">
               <button type="button" className="icon-btn" onClick={() => step(-1)} aria-label={t.prev}>
                 <Icon name="left" />
@@ -135,6 +133,6 @@ export default function Gallery({ items, categories, t, initial = 12 }) {
           )}
         </div>
       </dialog>
-    </>
+    </div>
   );
 }
