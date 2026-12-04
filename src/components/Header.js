@@ -71,11 +71,26 @@ export default function Header({ lang, t, logo, hasReviews }) {
     };
   }, [servicesOpen]);
 
+  // Compact header once the page is scrolled.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const base = home === '/' ? '' : home;
   const sectionLinks = [
     { href: `${base}/#work`, label: t.nav.work },
     hasReviews && { href: `${base}/#reviews`, label: t.nav.reviews },
     { href: `${base}/#faq`, label: t.nav.faq },
+  ].filter(Boolean);
+  const menuLinks = [
+    { href: `${base}/#work`, label: t.nav.work, icon: 'camera' },
+    { href: `${base}/#about`, label: t.nav.about, icon: 'users' },
+    hasReviews && { href: `${base}/#reviews`, label: t.nav.reviews, icon: 'star' },
+    { href: `${base}/#faq`, label: t.nav.faq, icon: 'chat' },
   ].filter(Boolean);
   const contactHref = localePath(lang, '/contact');
   const rememberLang = () => {
@@ -83,19 +98,17 @@ export default function Header({ lang, t, logo, hasReviews }) {
       localStorage.setItem(LANG_KEY, otherLang);
     } catch {}
   };
+  const closeMenu = () => menuRef.current?.close();
   const license = hasLicense() ? fmt(t.license, { license: site.licenseNumber }) : null;
-  const hablamos = site.speaksSpanish ? (
-    <span className="hablamos" lang="es">
-      {t.hablamos}
-    </span>
-  ) : null;
 
   return (
     <>
-      <header className="header on-dark">
+      <header className={`header on-dark${scrolled ? ' header--scrolled' : ''}`}>
         <div className="container header__inner">
           <Link href={home} className="header__logo" aria-label={`${site.name}, ${t.footer.home}`}>
-            <img src={logo.src} srcSet={logo.srcSet} sizes="72px" width={logo.w} height={logo.h} alt="" />
+            <span className="header__badge">
+              <img src={logo.src} srcSet={logo.srcSet} sizes="96px" width={logo.w} height={logo.h} alt="" />
+            </span>
             <span className="header__name" aria-hidden="true">
               Red Axe<small>Tree Services</small>
             </span>
@@ -106,7 +119,7 @@ export default function Header({ lang, t, logo, hasReviews }) {
               <button
                 ref={triggerRef}
                 type="button"
-                className="nav__trigger"
+                className="nav__link nav__trigger"
                 aria-expanded={servicesOpen}
                 aria-controls="services-menu"
                 onClick={() => setServicesOpen((v) => !v)}
@@ -115,14 +128,29 @@ export default function Header({ lang, t, logo, hasReviews }) {
                 <Icon name="chevron" />
               </button>
               <div className="nav__menu" id="services-menu" hidden={!servicesOpen}>
-                {services.map((s) => {
-                  const href = localePath(lang, `/${s.slug}`);
-                  return (
-                    <Link key={s.slug} href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
-                      {s[lang].name}
-                    </Link>
-                  );
-                })}
+                <ul className="nav__menu-grid" role="list">
+                  {services.map((s) => {
+                    const href = localePath(lang, `/${s.slug}`);
+                    return (
+                      <li key={s.slug}>
+                        <Link href={href} className="nav__service" aria-current={isCurrent(href) ? 'page' : undefined}>
+                          <span className="nav__service-icon"><Icon name={s.icon} /></span>
+                          <span>
+                            <span className="nav__service-name">{s[lang].name}</span>
+                            <span className="nav__service-desc">{s[lang].card}</span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="nav__menu-foot">
+                  <span>{t.home.servicesHelp}</span>
+                  <a href={site.phoneHref}>
+                    <Icon name="phone" />
+                    {site.phoneDisplay}
+                  </a>
+                </div>
               </div>
             </div>
             {sectionLinks.map((l) => (
@@ -135,83 +163,105 @@ export default function Header({ lang, t, logo, hasReviews }) {
             </Link>
           </nav>
 
-          <a className="header__phone" href={site.phoneHref}>
-            <Icon name="phone" />
-            {site.phoneDisplay}
-          </a>
+          <div className="header__actions">
+            <a className="header__phone" href={site.phoneHref}>
+              <span className="header__phone-icon"><Icon name="phone" /></span>
+              <span className="header__phone-text">
+                <small>{t.home.freeEstimates}</small>
+                {site.phoneDisplay}
+              </span>
+            </a>
 
-          <a className="lang-toggle" href={otherHref} hrefLang={otherLang} lang={otherLang} onClick={rememberLang}>
-            <span aria-hidden="true">{t.switchToShort}</span>
-            <span className="sr-only">{t.switchLabel}</span>
-          </a>
+            <a className="lang-toggle" href={otherHref} hrefLang={otherLang} lang={otherLang} onClick={rememberLang}>
+              <Icon name="globe" />
+              <span aria-hidden="true">{t.switchToShort}</span>
+              <span className="sr-only">{t.switchLabel}</span>
+            </a>
 
-          <EstimateLink lang={lang} className="btn btn--primary btn--sm header__cta">
-            {t.nav.estimate}
-          </EstimateLink>
+            <EstimateLink lang={lang} className="btn btn--primary btn--sm header__cta">
+              {t.nav.estimate}
+            </EstimateLink>
 
-          <a className="call-btn" href={site.phoneHref} aria-label={`${t.nav.call} ${site.phoneDisplay}`}>
-            <Icon name="phone" />
-          </a>
+            <a className="call-btn" href={site.phoneHref} aria-label={`${t.nav.call} ${site.phoneDisplay}`}>
+              <Icon name="phone" />
+            </a>
 
-          <button type="button" className="menu-btn" aria-haspopup="dialog" onClick={() => menuRef.current?.showModal()}>
-            <Icon name="menu" />
-            {t.nav.menu}
-          </button>
+            <button type="button" className="menu-btn" aria-haspopup="dialog" aria-label={t.nav.openMenu} onClick={() => menuRef.current?.showModal()}>
+              <span className="menu-btn__bars" aria-hidden="true"><span /><span /><span /></span>
+            </button>
+          </div>
         </div>
       </header>
 
-      <dialog ref={menuRef} className="mobile-menu on-dark" aria-label={t.nav.menu}>
+      <dialog ref={menuRef} className="mobile-menu rings on-dark" aria-label={t.nav.menu}>
         <div className="mobile-menu__top">
-          <img src={logo.src} width={logo.w} height={logo.h} alt="" loading="lazy" />
-          <button type="button" className="mobile-menu__close" onClick={() => menuRef.current?.close()}>
+          <Link href={home} className="mobile-menu__brand" onClick={closeMenu} aria-label={`${site.name}, ${t.footer.home}`}>
+            <img src={logo.src} srcSet={logo.srcSet} sizes="56px" width={logo.w} height={logo.h} alt="" loading="lazy" />
+            <span aria-hidden="true">
+              Red Axe<small>Tree Services</small>
+            </span>
+          </Link>
+          <button type="button" className="mobile-menu__close" onClick={closeMenu} aria-label={t.nav.closeMenu}>
             <Icon name="close" />
-            {t.nav.closeMenu}
           </button>
         </div>
+
         <div className="mobile-menu__body">
           <p className="mobile-menu__label">{t.nav.services}</p>
-          <ul className="mobile-menu__list" role="list">
-            {services.map((s) => {
+          <ul className="mobile-menu__services" role="list">
+            {services.map((s, i) => {
               const href = localePath(lang, `/${s.slug}`);
               return (
-                <li key={s.slug}>
-                  <Link href={href} aria-current={isCurrent(href) ? 'page' : undefined} onClick={() => menuRef.current?.close()}>
+                <li key={s.slug} style={{ '--i': i }}>
+                  <Link href={href} aria-current={isCurrent(href) ? 'page' : undefined} onClick={closeMenu}>
+                    <span className="mobile-menu__service-icon"><Icon name={s.icon} /></span>
                     {s[lang].name}
                   </Link>
                 </li>
               );
             })}
           </ul>
-          <ul className="mobile-menu__list" role="list">
-            {sectionLinks.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} onClick={() => menuRef.current?.close()}>
+
+          <ul className="mobile-menu__links" role="list">
+            {menuLinks.map((l, i) => (
+              <li key={l.href} style={{ '--i': i + services.length }}>
+                <a href={l.href} onClick={closeMenu}>
+                  <Icon name={l.icon} />
                   {l.label}
+                  <Icon name="right" className="mobile-menu__chev" />
                 </a>
               </li>
             ))}
-            <li>
-              <Link href={contactHref} onClick={() => menuRef.current?.close()}>
+            <li style={{ '--i': menuLinks.length + services.length }}>
+              <Link href={contactHref} onClick={closeMenu} aria-current={isCurrent(contactHref) ? 'page' : undefined}>
+                <Icon name="mail" />
                 {t.nav.contact}
+                <Icon name="right" className="mobile-menu__chev" />
               </Link>
             </li>
-            <li>
-              <a href={otherHref} hrefLang={otherLang} lang={otherLang} onClick={rememberLang}>
-                {t.switchTo}
-              </a>
-            </li>
           </ul>
+
+          <a className="mobile-menu__lang" href={otherHref} hrefLang={otherLang} lang={otherLang} onClick={rememberLang}>
+            <Icon name="globe" />
+            {t.switchTo}
+          </a>
+        </div>
+
+        <div className="mobile-menu__foot">
           <div className="mobile-menu__actions">
-            <EstimateLink lang={lang} className="btn btn--primary btn--block" onNavigate={() => menuRef.current?.close()}>
+            <a className="btn btn--outline-light" href={site.phoneHref}>
+              <Icon name="phone" />
+              {t.nav.call}
+            </a>
+            <EstimateLink lang={lang} className="btn btn--primary" onNavigate={closeMenu}>
               {t.nav.estimate}
             </EstimateLink>
-            <a className="btn btn--outline-light btn--block" href={site.phoneHref}>
-              <Icon name="phone" />
-              {site.phoneDisplay}
-            </a>
           </div>
-          {hablamos}
-          {license && <p style={{ marginTop: 8, color: 'var(--muted-dark)' }}>{license}</p>}
+          <p className="mobile-menu__meta">
+            {site.speaksSpanish && <span lang="es">{t.hablamos}</span>}
+            {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+            {license && <span>{license}</span>}
+          </p>
         </div>
       </dialog>
 

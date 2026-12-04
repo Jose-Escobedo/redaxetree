@@ -53,7 +53,7 @@ export default function RootDocument({ lang, children }) {
         <a className="skip-link" href="#main">{t.skip}</a>
         <Header
           lang={lang}
-          t={{ nav: t.nav, hablamos: t.hablamos, license: t.license, switchTo: t.switchTo, switchToShort: t.switchToShort, switchLabel: t.switchLabel, footer: { home: t.footer.home } }}
+          t={{ nav: t.nav, hablamos: t.hablamos, license: t.license, switchTo: t.switchTo, switchToShort: t.switchToShort, switchLabel: t.switchLabel, footer: { home: t.footer.home }, home: { servicesHelp: t.home.servicesHelp, freeEstimates: t.home.freeEstimates } }}
           logo={logo}
           hasReviews={reviews.length > 0}
         />
