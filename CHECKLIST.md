@@ -32,5 +32,5 @@ The site shows nothing that hasn't been confirmed. Each item below is either a m
 - [ ] Vercel → Storage → create a **Blob** store (private access) and connect it to the project (this adds `BLOB_READ_WRITE_TOKEN`).
 - [ ] Submit a test request **with a photo** on the live site and confirm the email arrives and the photo link opens.
 - [ ] Confirm the deploy used `vercel.json` (Settings may still show the old Next.js preset; `vercel.json` overrides it): build `npm run build`, output `out`, Node 20 or newer.
-- [ ] After launch: check that `/about`, `/services` and `/service-areas` redirect, submit `https://redaxetreeservices.com/sitemap.xml` in Google Search Console, and paste the URL into iMessage or Slack to check the link preview.
+- [ ] After launch: check that `/about`, `/services` and `/service-areas` redirect, submit `https://www.redaxetreeservices.com/sitemap.xml` in Google Search Console, and paste the URL into iMessage or Slack to check the link preview.
 - [ ] `showPlaceholders` is `false` for the live site. Set it to `true` locally (`npm run dev`) to see every placeholder box.

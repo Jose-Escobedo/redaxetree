@@ -4,7 +4,7 @@
 export const site = {
   name: 'Red Axe Tree Services',
   shortName: 'Red Axe',
-  url: 'https://redaxetreeservices.com',
+  url: 'https://www.redaxetreeservices.com', // primary domain on Vercel (the bare domain redirects here)
 
   // Same line as the owner's other business (confirmed 2026-12-03).
   phoneDisplay: '(818) 809-5041',

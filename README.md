@@ -44,7 +44,7 @@ To add a photo:
 
 `src/components/EstimateForm.js` posts to Vercel Functions in `/api` (`formProvider: 'vercel'` in `site.js`, the only provider implemented):
 - The fields are sent as JSON to `/api/estimate` (`api/estimate.js`), which validates them, drops bot submissions (honeypot field `bot-field`) and emails the request through [Resend](https://resend.com), with the customer's email as reply-to.
-- **Photos** (up to 3, resized in the browser) are uploaded one by one to `/api/estimate-photo` (`api/estimate-photo.js`), checked by their first bytes, stored in a **private** Vercel Blob store under `estimate-photos/`, and served at `https://redaxetreeservices.com/photos/<uuid>.<ext>` (`api/photo.js`, through a rewrite in `vercel.json`). The links arrive in the email.
+- **Photos** (up to 3, resized in the browser) are uploaded one by one to `/api/estimate-photo` (`api/estimate-photo.js`), checked by their first bytes, stored in a **private** Vercel Blob store under `estimate-photos/`, and served at `https://www.redaxetreeservices.com/photos/<uuid>.<ext>` (`api/photo.js`, through a rewrite in `vercel.json`). The links arrive in the email.
 - If a photo upload fails, the request is still sent, with a note in place of that link. If the email can't be sent, the visitor sees a message with the phone number and email.
 - Without JavaScript, the form posts the same fields (URL-encoded) to `/api/estimate` and gets a plain thank-you page. Photos need JavaScript.
 
