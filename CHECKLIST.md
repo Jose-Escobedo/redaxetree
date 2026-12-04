@@ -8,7 +8,7 @@ The site shows nothing that hasn't been confirmed. Each item below is either a m
 |---|---|---|---|
 | 1 | **CSLB license number** (tree service is usually C-61/D-49) | `src/config/site.js`, `licenseNumber` | Empty, so every license line is hidden (top bar, hero, form sidebar, footer, FAQ, schema). The old site said "fully licensed and insured"; that claim was removed until confirmed |
 | 2 | **Insurance:** what coverage, if they want it listed | FAQ "Are you licensed and insured?" in `src/i18n/dictionaries.js` | Not mentioned. FAQ shows a placeholder |
-| 3 | **Reviews**, copied word for word from Google or Yelp, plus the profile link | `src/data/reviews.js`; `reviewsUrl` in `site.js` | None. The Reviews section and its nav link are hidden (placeholder shown) |
+| 3 | ~~Reviews~~ **Done (2026-12-03):** 5 reviews from customer texts, shown word for word with 5 stars each. Still useful: the Google or Yelp profile link | `src/data/reviews.js`; `reviewsUrl` in `site.js` | A "Read more reviews" button appears once `reviewsUrl` is set |
 | 4 | **Owner name and years in business** | `owner`, `yearsInBusiness` in `site.js` | Empty, hidden. Never guessed |
 | 5 | **Short company story** (how Red Axe started) | `home.teamText` in `src/i18n/dictionaries.js` | About section uses the old site's general copy |
 | 6 | **Photo of the owner or crew in Red Axe shirts** | `assets/originals/` + `photos.json`, then `Team` in `src/components/Sections.js` | The About section uses a job photo |
