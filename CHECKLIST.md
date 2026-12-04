@@ -25,12 +25,16 @@ The site shows nothing that hasn't been confirmed. Each item below is either a m
 | 17 | **Native-speaker review of the Spanish copy** | `es` in `src/i18n/dictionaries.js`, `es` in `src/data/services.js` | Draft translation |
 | 18 | **Privacy policy sign-off** | `src/views/privacy.js`, `privacyLastUpdated` in `site.js` | Old policy plus photos, Vercel/Resend and (conditional) analytics sections |
 
-## Vercel settings (the estimate form doesn't work until these are done)
+## Vercel settings
 
-- [ ] **Resend:** create an account at resend.com, verify `redaxetreeservices.com` (DNS records), create an API key.
-- [ ] In Vercel → Project → Settings → Environment Variables, add `RESEND_API_KEY`, `ESTIMATE_FROM` (e.g. `Red Axe Website <estimates@redaxetreeservices.com>`) and, if requests should go somewhere other than `redaxetreeservices@gmail.com`, `ESTIMATE_TO`. Redeploy after adding them.
-- [ ] Vercel → Storage → create a **Blob** store (private access) and connect it to the project (this adds `BLOB_READ_WRITE_TOKEN`).
-- [ ] Submit a test request **with a photo** on the live site and confirm the email arrives and the photo link opens.
-- [ ] Confirm the deploy used `vercel.json` (Settings may still show the old Next.js preset; `vercel.json` overrides it): build `npm run build`, output `out`, Node 20 or newer.
-- [ ] After launch: check that `/about`, `/services` and `/service-areas` redirect, submit `https://www.redaxetreeservices.com/sitemap.xml` in Google Search Console, and paste the URL into iMessage or Slack to check the link preview.
+Done (2026-12-03): the estimate form works on the live site. A test request with a photo was emailed to `redaxetreeservices@gmail.com` and received, and the photo link opened.
+
+- [x] **Resend:** account and API key (`RESEND_API_KEY` in Vercel).
+- [x] **Blob:** private store connected to the project (`BLOB_STORE_ID`, authenticated through Vercel's OIDC; no read-write token needed).
+- [x] Live test request with a photo: email received, photo link opens.
+- [x] Deploys use `vercel.json` (build `npm run build`, output `out`, `/api` functions).
+- [x] Old URLs `/about`, `/services`, `/service-areas`, `/blog` redirect (checked on the live site).
+- [ ] Optional: verify `redaxetreeservices.com` in Resend and set `ESTIMATE_FROM` (e.g. `Red Axe Website <estimates@redaxetreeservices.com>`), so requests come from the business's own domain and are less likely to land in spam.
+- [ ] Optional: delete the test photo in Vercel → Storage → Blob (`estimate-photos/a8591c67-…jpg`).
+- [ ] Submit `https://www.redaxetreeservices.com/sitemap.xml` in Google Search Console, and paste the URL into iMessage or Slack to check the link preview.
 - [ ] `showPlaceholders` is `false` for the live site. Set it to `true` locally (`npm run dev`) to see every placeholder box.
