@@ -1,0 +1,74 @@
+{
+  "_readme": "Catalog of every photo in assets/originals. Only entries with publish:true are processed by scripts/build-images.mjs and shown on the site. Order = gallery order. 'category' = a service slug. 'large' adds a 2400px rendition (hero use). 'gallery: false' keeps a photo out of the galleries.",
+  "photos": [
+    {
+      "id": "logo",
+      "file": "redaxe-logo.png",
+      "logo": true,
+      "publish": true,
+      "alt": { "en": "Red Axe Tree Services", "es": "Red Axe Tree Services" }
+    },
+    {
+      "id": "removal-pine-climber",
+      "file": "treeremoval3.jpg",
+      "category": "tree-removal",
+      "publish": true,
+      "large": true,
+      "ogPosition": "top",
+      "alt": {
+        "en": "Climber with a chainsaw taking down a tall pine trunk between two buildings",
+        "es": "Escalador con motosierra bajando el tronco de un pino alto entre dos edificios"
+      }
+    },
+    {
+      "id": "trim-large-tree-house",
+      "file": "treeremoval4.jpeg",
+      "category": "tree-trimming",
+      "publish": true,
+      "alt": {
+        "en": "Climber cutting back a large tree in front of a house while the crew clears branches",
+        "es": "Escalador cortando un árbol grande frente a una casa mientras el equipo recoge ramas"
+      }
+    },
+    {
+      "id": "removal-trunk-sections",
+      "file": "treeremoval4.webp",
+      "category": "tree-removal",
+      "publish": true,
+      "alt": {
+        "en": "Climber roped to a trunk, lowering it in sections while a groundworker holds the line",
+        "es": "Escalador amarrado al tronco bajándolo por secciones mientras un compañero sostiene la cuerda"
+      }
+    },
+    {
+      "id": "palm-before",
+      "file": "removalpalmtrees.webp",
+      "category": "palm-tree-service",
+      "publish": true,
+      "alt": {
+        "en": "Two tall palms covered in heavy skirts of dead fronds, before trimming",
+        "es": "Dos palmeras altas cubiertas de hojas secas, antes de la poda"
+      }
+    },
+    {
+      "id": "palm-after",
+      "file": "palmtreeremoval2.jpg",
+      "category": "palm-tree-service",
+      "publish": true,
+      "alt": {
+        "en": "The same two palms with the dead fronds removed and a climber at the top",
+        "es": "Las mismas dos palmeras sin hojas secas, con un escalador en la parte de arriba"
+      }
+    },
+    {
+      "id": "removal-climber-trunk",
+      "file": "treeremoval5.jpg",
+      "category": "tree-removal",
+      "publish": true,
+      "alt": {
+        "en": "Climber on a bare trunk next to a two-story house, with cut rounds on the ground",
+        "es": "Escalador en un tronco sin ramas junto a una casa de dos pisos, con trozos cortados en el suelo"
+      }
+    }
+  ]
+}

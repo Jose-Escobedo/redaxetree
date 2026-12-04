@@ -1,0 +1,36 @@
+# What to collect for Red Axe Tree Services
+
+The site shows nothing that hasn't been confirmed. Each item below is either a marked placeholder on the site (dashed box labelled **Placeholder**, visible only when `showPlaceholders: true`; it is `false` on the live site) or something that stays hidden until it's filled in. Once you have an answer, update the file listed next to it.
+
+## Needed before launch
+
+| # | Item | Where it goes | Currently |
+|---|---|---|---|
+| 1 | **CSLB license number** (tree service is usually C-61/D-49) | `src/config/site.js`, `licenseNumber` | Empty, so every license line is hidden (top bar, hero, form sidebar, footer, FAQ, schema). The old site said "fully licensed and insured"; that claim was removed until confirmed |
+| 2 | **Insurance:** what coverage, if they want it listed | FAQ "Are you licensed and insured?" in `src/i18n/dictionaries.js` | Not mentioned. FAQ shows a placeholder |
+| 3 | **Reviews**, copied word for word from Google or Yelp, plus the profile link | `src/data/reviews.js`; `reviewsUrl` in `site.js` | None. The Reviews section and its nav link are hidden (placeholder shown) |
+| 4 | **Owner name and years in business** | `owner`, `yearsInBusiness` in `site.js` | Empty, hidden. Never guessed |
+| 5 | **Short company story** (how Red Axe started) | `home.teamText` in `src/i18n/dictionaries.js` | About section uses the old site's general copy |
+| 6 | **Photo of the owner or crew in Red Axe shirts** | `assets/originals/` + `photos.json`, then `Team` in `src/components/Sections.js` | The About section uses a job photo |
+| 7 | **Do they speak Spanish on the phone?** | `speaksSpanish` in `site.js` | `true` (assumed from the request for a Spanish site). Controls "¡Hablamos Español!" and the Spanish FAQ |
+| 8 | **Instagram handle** (a QR code exists, but the handle wasn't confirmed) | `instagram`, `instagramHandle` in `site.js` | Empty, hidden |
+| 9 | **GA4 measurement ID** (new property, or an existing one) | `gaId` in `site.js` | Empty, so no analytics script loads. The privacy policy switches its analytics section on automatically |
+| 10 | **Photos of stump grinding, emergency/storm cleanup and land clearing jobs** | `photos.json` (category = service slug), then `hero`/`card` in `services.js` | Those three pages use a patterned header and an icon |
+| 11 | **Larger copies of `palmtreeremoval2.jpg` (480px) and `treeremoval5.jpg` (348px)** | `assets/originals/` | Both are published but small. The palm "after" photo is only used as a thumbnail and in the gallery |
+| 12 | **Confirm `treeremoval4.jpeg` is a trimming job** (the tree is being cut back heavily; it could be a removal in progress) | `category` in `photos.json` | Filed under Tree Trimming |
+| 13 | **Confirm the palm photos are a before/after of the same job** | Could be labelled before/after in the gallery | Shown as two separate photos, no labels |
+| 14 | **Emergency availability:** 24/7, or business hours only? Business hours in general? | `emergency-tree-service` copy in `services.js`; could be added to `site.js` and schema | The copy says "prompt response", never "24/7" |
+| 15 | **Confirm the 4-step process** (call/photos → free estimate → work → cleanup) and that **cleanup is always included** | `home.process`, FAQ in `src/i18n/dictionaries.js` | Written from the old site's copy ("cleanup and debris removal included") |
+| 16 | **Confirm commercial and HOA work** | Hero facts ("Residential & commercial"), land clearing copy | Kept from the old site's copy |
+| 17 | **Native-speaker review of the Spanish copy** | `es` in `src/i18n/dictionaries.js`, `es` in `src/data/services.js` | Draft translation |
+| 18 | **Privacy policy sign-off** | `src/views/privacy.js`, `privacyLastUpdated` in `site.js` | Old policy plus photos, Vercel/Resend and (conditional) analytics sections |
+
+## Vercel settings (the estimate form doesn't work until these are done)
+
+- [ ] **Resend:** create an account at resend.com, verify `redaxetreeservices.com` (DNS records), create an API key.
+- [ ] In Vercel → Project → Settings → Environment Variables, add `RESEND_API_KEY`, `ESTIMATE_FROM` (e.g. `Red Axe Website <estimates@redaxetreeservices.com>`) and, if requests should go somewhere other than `redaxetreeservices@gmail.com`, `ESTIMATE_TO`. Redeploy after adding them.
+- [ ] Vercel → Storage → create a **Blob** store (private access) and connect it to the project (this adds `BLOB_READ_WRITE_TOKEN`).
+- [ ] Submit a test request **with a photo** on the live site and confirm the email arrives and the photo link opens.
+- [ ] Confirm the deploy used `vercel.json` (Settings may still show the old Next.js preset; `vercel.json` overrides it): build `npm run build`, output `out`, Node 20 or newer.
+- [ ] After launch: check that `/about`, `/services` and `/service-areas` redirect, submit `https://redaxetreeservices.com/sitemap.xml` in Google Search Console, and paste the URL into iMessage or Slack to check the link preview.
+- [ ] `showPlaceholders` is `false` for the live site. Set it to `true` locally (`npm run dev`) to see every placeholder box.
