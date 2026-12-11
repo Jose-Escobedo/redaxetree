@@ -83,7 +83,7 @@ export default function Footer({ lang, logo }) {
         <p>© {year} {site.name}. {t.footer.rights}</p>
         <p>
           {t.footer.credit}{' '}
-          <a href="https://pulsecraftweb.com" target="_blank" rel="noopener noreferrer">PulseCraftWeb</a>
+          <a href="https://angelescitydigital.com" target="_blank" rel="noopener noreferrer">Angeles City Digital</a>
         </p>
       </div>
     </footer>
